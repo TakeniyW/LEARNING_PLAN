@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王宇潭 · AI 应用开发工程师转型方案</title>
+<style>
+  :root{
+    --ink:#1a1f27;
+    --ink-2:#3f4a58;
+    --ink-3:#6b7684;
+    --line:#e2e6ec;
+    --bg:#fbfbf9;
+    --card:#ffffff;
+    --brand:#1d3a5f;
+    --brand-2:#2f6f8f;
+    --accent:#c1721a;
+    --accent-soft:#fdf3e6;
+    --danger:#a63226;
+    --danger-soft:#fbeeec;
+    --ok:#2c6e49;
+    --ok-soft:#eef6f1;
+    --shadow:0 1px 2px rgba(23,32,44,.04),0 8px 24px rgba(23,32,44,.06);
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-size:15px;
+    line-height:1.78;
+    letter-spacing:.01em;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px 96px}
+
+  /* ---- header ---- */
+  header.top{
+    background:linear-gradient(160deg,#16283d 0%,#1d3a5f 55%,#28506f 100%);
+    color:#fff;
+    padding:56px 0 44px;
+    margin-bottom:0;
+  }
+  header.top .wrap{padding-bottom:0}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(255,255,255,.62);margin:0 0 14px;
+  }
+  h1.title{font-size:31px;line-height:1.32;margin:0 0 10px;font-weight:650;letter-spacing:.01em}
+  .subtitle{margin:0;color:rgba(255,255,255,.78);font-size:14px;max-width:720px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .meta-chip{
+    font-size:12.5px;padding:5px 11px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    color:rgba(255,255,255,.9);
+  }
+
+  /* ---- structure ---- */
+  section{margin-top:52px}
+  h2{
+    font-size:21px;margin:0 0 6px;font-weight:650;color:var(--brand);
+    display:flex;align-items:baseline;gap:10px;letter-spacing:.01em;
+  }
+  h2 .num{
+    font-family:var(--mono);font-size:13px;color:var(--accent);
+    border:1px solid var(--accent);border-radius:4px;padding:1px 6px;
+    flex:none;transform:translateY(-2px);
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-4px)}
+  .lead{color:var(--ink-2);margin:12px 0 22px;font-size:15px}
+  h3{font-size:16.5px;margin:30px 0 10px;font-weight:650;color:var(--ink)}
+  h4{font-size:14.5px;margin:20px 0 8px;font-weight:650;color:var(--ink-2)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  strong{font-weight:650;color:#10151c}
+  code{
+    font-family:var(--mono);font-size:12.8px;background:#f2f4f7;
+    padding:1.5px 5px;border-radius:4px;color:#2d3b4d;white-space:nowrap;
+  }
+
+  /* ---- cards ---- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;box-shadow:var(--shadow);
+  }
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+
+  .verdict{
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:8px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px;
+  }
+  .verdict .k{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:650;margin-bottom:6px}
+  .verdict p{margin:0;color:var(--ink)}
+  .verdict p + p{margin-top:8px}
+
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .n{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--brand);line-height:1.2}
+  .stat .l{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+
+  /* ---- tables ---- */
+  .tbl-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:560px}
+  th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#f5f7fa;font-weight:650;font-size:12.6px;color:var(--ink-2);white-space:nowrap;letter-spacing:.02em}
+  tr:last-child td{border-bottom:none}
+  td.num{font-family:var(--mono);white-space:nowrap;font-size:12.6px;color:var(--ink-3)}
+  tbody tr:hover{background:#fafbfd}
+
+  /* ---- tags ---- */
+  .tag{display:inline-block;font-size:11.5px;line-height:1.6;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+  .t-must{background:var(--danger-soft);color:var(--danger)}
+  .t-good{background:var(--ok-soft);color:var(--ok)}
+  .t-mid{background:var(--accent-soft);color:var(--accent)}
+  .t-plain{background:#eef1f5;color:var(--ink-2)}
+
+  /* ---- stage ---- */
+  .stage{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    box-shadow:var(--shadow);margin:16px 0;overflow:hidden;
+  }
+  .stage-h{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line);background:#fafbfc}
+  .stage-h .idx{
+    flex:none;width:34px;height:34px;border-radius:8px;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:600;
+  }
+  .stage-h .t{font-size:15.5px;font-weight:650}
+  .stage-h .h{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+  .stage-b{padding:16px 20px 18px}
+  .stage-b .row{display:flex;gap:10px;margin:8px 0;font-size:13.8px}
+  .stage-b .row .k{flex:none;width:64px;color:var(--ink-3);font-size:12.6px;padding-top:2px}
+  .stage-b .row .v{flex:1;color:var(--ink-2)}
+  .stage-b .row .v strong{color:var(--ink)}
+
+  /* ---- callout ---- */
+  .note{border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13.8px;line-height:1.75}
+  .note.warn{background:var(--danger-soft);border:1px solid #f0d8d3;color:#6d2a20}
+  .note.tip{background:var(--ok-soft);border:1px solid #d5e8dc;color:#245039}
+  .note.info{background:#f0f5f9;border:1px solid #d9e5ee;color:#22455c}
+  .note .nt{font-weight:650;display:block;margin-bottom:4px}
+
+  /* ---- before/after ---- */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .ba .box{border-radius:8px;padding:14px 16px;font-size:13.2px;line-height:1.7}
+  .ba .before{background:#fbf0ee;border:1px solid #f0d8d3}
+  .ba .after{background:#eef6f1;border:1px solid #d5e8dc}
+  .ba .h{font-size:11.5px;letter-spacing:.1em;font-weight:700;margin-bottom:6px;text-transform:uppercase}
+  .ba .before .h{color:var(--danger)}
+  .ba .after .h{color:var(--ok)}
+
+  /* ---- qa ---- */
+  details.qa{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    margin:8px 0;box-shadow:0 1px 2px rgba(23,32,44,.03);
+  }
+  details.qa summary{
+    cursor:pointer;padding:11px 16px;font-size:13.8px;font-weight:600;color:var(--ink);
+    list-style:none;display:flex;gap:10px;align-items:flex-start;
+  }
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary::before{
+    content:"+";font-family:var(--mono);color:var(--accent);font-weight:600;flex:none;width:12px;
+  }
+  details.qa[open] summary::before{content:"−"}
+  details.qa[open] summary{border-bottom:1px solid var(--line);background:#fafbfc}
+  details.qa .ans{padding:13px 16px 15px 38px;font-size:13.4px;color:var(--ink-2);line-height:1.75}
+  .qa-group{margin:22px 0 6px;font-size:13px;letter-spacing:.1em;color:var(--ink-3);font-weight:700;text-transform:uppercase}
+
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:12px 0}
+  .check li{position:relative;padding-left:26px;margin:7px 0;font-size:13.8px}
+  .check li::before{
+    content:"";position:absolute;left:0;top:6px;width:13px;height:13px;
+    border:1.5px solid #b9c2cd;border-radius:3px;
+  }
+
+  /* ---- timeline ---- */
+  .tl{border-left:2px solid var(--line);margin:16px 0 0 8px;padding-left:22px}
+  .tl .item{position:relative;margin-bottom:18px}
+  .tl .item::before{
+    content:"";position:absolute;left:-29px;top:5px;width:9px;height:9px;border-radius:50%;
+    background:#fff;border:2px solid var(--brand-2);
+  }
+  .tl .item .w{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
+  .tl .item .d{font-size:13.6px;color:var(--ink-2)}
+
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px}
+  .kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
+
+  @media (max-width:820px){
+    .g3,.g2,.ba{grid-template-columns:1fr}
+    h1.title{font-size:25px}
+    .wrap{padding:0 16px 64px}
+  }
+  @media print{
+    body{background:#fff;font-size:12.5px}
+    header.top{background:#1d3a5f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.stage,.tbl-wrap,details.qa{box-shadow:none;break-inside:avoid}
+    section{break-inside:auto;margin-top:32px}
+    details.qa{display:block}
+    details.qa .ans{display:block !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Career Transition Blueprint · 2026.12</p>
+    <h1 class="title">从 Java 银行核心系统，转 AI 应用开发工程师<br>能力差距诊断 · 学习路线 · 面试打法</h1>
+    <p class="subtitle">基于你的简历、当前市场同类岗位的招聘要求，以及你手上已有的 225 篇课程讲义编写。核心目标不是"补完所有技术"，而是用最短路径造出 3 个面试官愿意深挖 30 分钟的 AI 项目证据。</p>
+    <div class="meta-row">
+      <span class="meta-chip">3.5 年 Java 后端</span>
+      <span class="meta-chip">银行核心系统 × 3</span>
+      <span class="meta-chip">AI 项目：0 个</span>
+      <span class="meta-chip">目标岗位：LLM 应用 / Agent / Java AI 工程</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 1 结论 ============ -->
+<section>
+  <h2><span class="num">01</span>三个结论，先定方向</h2>
+
+  <div class="verdict">
+    <div class="k">结论一 · 岗位选择</div>
+    <p>你要投的是 <strong>"LLM 应用开发 / Agent 工程 / Java AI 工程"</strong>，不是"AI 应用算法工程师"。后者要求 SFT/DPO/RL 的后训练能力，你补这一块的投入产出比最低，而且没有 GPU 和数据条件。前者考的是<strong>把模型接进业务系统、并且让它可诊断可兜底</strong>——这正好是你三年的强项。</p>
+  </div>
+
+  <div class="verdict">
+    <div class="k">结论二 · 你的真实位置</div>
+    <p>你的短板不在编程，而在<strong>"没有 AI 交付物 + 简历严重超配"</strong>。简历 12 条技能里 AI 只有一句"了解 AI Agent 相关概念及应用"，这在 AI 岗简历筛选阶段几乎等于零；而 30 多处"熟练掌握"会在第一轮技术深挖时集体失守。<strong>先修简历诚实度，再补技术</strong>，顺序不能反。</p>
+  </div>
+
+  <div class="verdict">
+    <div class="k">结论三 · 最高效的路径</div>
+    <p>不要去和算法硕士挤通用 AI 岗。你的差异化市场是<strong>"金融/银行场景的 AI 落地"</strong>——银行科技子公司、金融科技厂商、券商/保险的数字化部门。这些地方的面试官既懂业务又缺能把 AI 接进核心系统的后端，你的领域知识在那里值钱，在通用 AI 公司不值钱。<strong>学习内容按"RAG → Agent → Java 侧接入"排序，Python 只学到够用为止。</strong></p>
+  </div>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="stat"><div class="n">约 230h</div><div class="l">从零到可面试的总工作量（约 12 周 × 每周 20h）</div></div>
+    <div class="stat"><div class="n">2 个</div><div class="l">必须有、且能画全链路的最小项目数</div></div>
+    <div class="stat"><div class="n">30 题</div><div class="l">需要张口即来的核心题库量（不是背 300 题）</div></div>
+  </div>
+</section>
+
+<!-- ============ 2 底牌 ============ -->
+<section>
+  <h2><span class="num">02</span>你的真实底牌：哪些能用，哪些是负债</h2>
+  <p class="lead">先把自己看清。下面这张表是"简历写的"和"面试官会验证的"之间的差距，这是你当前最大的风险来源。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:20%">简历原话</th><th style="width:26%">面试官会怎么验证</th><th style="width:30%">你现在的真实状态</th><th style="width:24%">处理方式</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>熟练掌握 Spring / SpringBoot / SpringCloud</td>
+          <td>让你画一个请求从网关到 DAO 的完整链路，问 Nacos 注册心跳、OpenFeign 超时重试</td>
+          <td>能写业务代码，讲不清框架内部机制</td>
+          <td><span class="tag t-good">保留但降级</span> 改"熟悉"，并准备 1 条自己排过的真实故障</td>
+        </tr>
+        <tr>
+          <td>熟悉 JVM 基本原理（类加载、GC）</td>
+          <td>"你们核心系统用的什么收集器？调过什么参数？"</td>
+          <td>只背过八股，没实操</td>
+          <td><span class="tag t-must">删掉</span> 无法自证的内容是负资产</td>
+        </tr>
+        <tr>
+          <td>熟悉 RocketMQ、Kafka，了解 MQ 事务消息原理</td>
+          <td>"事务消息的半消息怎么回查？"——而你项目里<strong>真的用了</strong>事务消息</td>
+          <td>用过但没深挖过原理</td>
+          <td><span class="tag t-good">必须补</span> 这是你最容易拿分的地方，见 08 节 L1-13</td>
+        </tr>
+        <tr>
+          <td>熟练掌握 MySQL，具备 SQL 调优能力</td>
+          <td>"举个你优化过的慢 SQL，执行计划怎么变的"</td>
+          <td>有真实场景（慢 SQL 排查是项目里写了的）</td>
+          <td><span class="tag t-good">立刻补细节</span> 回忆 2 个具体案例即可转为强项</td>
+        </tr>
+        <tr>
+          <td>了解 Vue、HTML、CSS、Bootstrap</td>
+          <td>一般不深问</td>
+          <td>确实只是了解</td>
+          <td><span class="tag t-plain">可留</span> 对 AI 岗无加分，占版面可压缩</td>
+        </tr>
+        <tr>
+          <td>"负责银行核心系统需求探讨与系统架构设计"</td>
+          <td>"中级开发负责架构设计？团队几个人？你定的是哪部分？"</td>
+          <td>大概率是参与评审，不是主导</td>
+          <td><span class="tag t-must">改为"参与"</span> 措辞超配=诚信质疑，代价远大于收益</td>
+        </tr>
+        <tr>
+          <td>三份项目全是"银行新核心系统"</td>
+          <td>"三年做三个同类项目，你的技术视野？"</td>
+          <td>同质化明显，且都是外包交付</td>
+          <td><span class="tag t-mid">主动重构叙事</span> 提炼可迁移能力（状态机/幂等/对账/批量），而不是罗列项目</td>
+        </tr>
+        <tr>
+          <td>教育经历 2022.06 毕业 → 2023.07 入职</td>
+          <td>"这一年你在做什么？"（几乎必问）</td>
+          <td>简历上无交代</td>
+          <td><span class="tag t-must">提前准备说法</span> 见 07 节</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--ok)">你真正的资产（别低估）</h4>
+      <ul style="margin-bottom:0">
+        <li><strong>生产级后端能力</strong>：分布式事务、消息幂等、热点账户并发、日终批量调度——大部分 AI 应用岗候选人只会调 API，不会扛流量。</li>
+        <li><strong>金融业务理解</strong>：核算、内部账、参数平台、头寸。金融 AI 落地最难的是"业务方不敢用"，你能和业务对话。</li>
+        <li><strong>交付纪律</strong>：投产、联调、灰度、对账。AI 系统上线比传统系统更需要这套。</li>
+        <li><strong>华中科技大学 软件工程本科</strong>：学历不拖后腿，可过大部分筛选线。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--danger)">你真正的负债（别回避）</h4>
+      <ul style="margin-bottom:0">
+        <li><strong>零 AI 交付物</strong>：没有可演示、可画链路、可讲失败案例的 AI 项目，这是唯一的硬门槛。</li>
+        <li><strong>Python 不熟</strong>：不是不会写，是没写过异步、类型、Pydantic、包管理这一套工程化写法。</li>
+        <li><strong>概念停留在名词层</strong>：知道 RAG/Agent/MCP 这几个词，但讲不出"它失败时什么样"。</li>
+        <li><strong>技术表达缺失</strong>：三年没有技术输出（博客/分享/开源），面试时"讲"的能力弱于"写"的能力。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 市场 ============ -->
+<section>
+  <h2><span class="num">03</span>市场在招什么样的人：把 JD 翻译成准备清单</h2>
+  <p class="lead">下面是当前同类岗位 JD 里反复出现的句子，以及它背后真正要考的能力。看第三列——你会发现<strong>大部分要求你的后端底子已经覆盖了一半</strong>，缺的是"AI 那一半"。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:26%">JD 常见原话</th><th style="width:32%">翻译成能力要求</th><th style="width:20%">你的现状</th><th style="width:22%">缺口</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>熟练使用 OpenAI / DeepSeek / 通义等模型 API，熟悉 Prompt、结构化输出、Function Calling</td>
+          <td>把不稳定的模型输出变成程序可消费的接口</td>
+          <td><span class="tag t-must">空白</span></td>
+          <td>2 周可补，最优先</td>
+        </tr>
+        <tr>
+          <td>熟悉 RAG：文档解析、Chunk、Embedding、向量库、混合检索、Rerank、引用溯源</td>
+          <td>企业知识问答，并能定位"召回差 / 幻觉 / 权限 / 更新"四类问题</td>
+          <td><span class="tag t-must">空白</span></td>
+          <td>核心主战场，必须做到能深挖</td>
+        </tr>
+        <tr>
+          <td>有 AI Agent 开发经验，能实现工具调用、多轮对话、任务拆解</td>
+          <td>设计可控的任务执行系统，而不是聊天 Demo</td>
+          <td><span class="tag t-must">空白</span></td>
+          <td>第二主战场</td>
+        </tr>
+        <tr>
+          <td>具备扎实编码能力与后端工程能力（接口、数据库、缓存、日志、调试）</td>
+          <td>能用工程手段兜住 AI 的不确定性</td>
+          <td><span class="tag t-good">已具备</span></td>
+          <td>无，这是你的优势区</td>
+        </tr>
+        <tr>
+          <td>熟悉 Java / Spring Boot / Spring AI / MySQL / Redis / MQ，能把 AI 接入已有系统</td>
+          <td>Java 侧的 AI 集成：SSE 流式、线程池、限流降级、模型网关</td>
+          <td><span class="tag t-mid">半具备</span></td>
+          <td>3 周，且这是你差异化竞争的关键</td>
+        </tr>
+        <tr>
+          <td>有 AI 应用落地项目经验，能讲清场景、方案、效果与边界</td>
+          <td>项目叙事能力：背景—架构—难点—指标—反思</td>
+          <td><span class="tag t-must">空白</span></td>
+          <td>不是"学"出来的，是"做+写"出来的</td>
+        </tr>
+        <tr>
+          <td>了解评估、可观测、成本控制、安全合规</td>
+          <td>让系统上线后可诊断、可迭代、可控风险</td>
+          <td><span class="tag t-mid">有工程直觉</span></td>
+          <td>概念迁移即可，加分项</td>
+        </tr>
+        <tr>
+          <td>（算法向岗位）SFT / LoRA / DPO / RLHF 后训练经验</td>
+          <td>模型训练与对齐</td>
+          <td><span class="tag t-plain">不补</span></td>
+          <td><strong>战略性放弃</strong>，别投这类岗</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note info">
+    <span class="nt">读 JD 的方法（比刷题重要）</span>
+    一条 JD 拆四栏：<strong>原句 → 我的解释 → 我有什么证据 → 我要向对方确认什么</strong>。比如"支持推理优化"可能是"跑现成框架"，也可能是"写 kernel"，不先问职责比例就一头扎进 CUDA，是最常见的错配。你尤其要问：<strong>这个岗位是自研还是基于 Dify/Coze 搭平台、模型是私有化还是 API、Java 与 Python 的分工边界</strong>——这三个答案直接决定你该重点准备什么。
+  </div>
+</section>
+
+<!-- ============ 4 差距矩阵 ============ -->
+<section>
+  <h2><span class="num">04</span>能力差距矩阵：15 项，按优先级排序</h2>
+  <p class="lead">等级定义：<strong>L0 不知道</strong> / <strong>L1 能复述概念</strong> / <strong>L2 能独立写出来</strong> / <strong>L3 能讲清取舍与失败模式</strong>。<span class="tag t-must">P0</span> 是面试必考且你没有的，<span class="tag t-mid">P1</span> 是加分，<span class="tag t-plain">P2</span> 可放弃。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:5%">优先级</th><th style="width:22%">能力项</th><th style="width:10%">现状</th><th style="width:9%">目标</th><th style="width:38%">补到什么程度算过关</th><th style="width:16%">对应讲义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tag t-must">P0</span></td><td>LLM 调用与 Prompt 工程</td><td>L1</td><td>L3</td><td>能写结构化输出约束 + 失败重试 + 多模型切换</td><td class="num">003·004·005</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>RAG 全链路</td><td>L0</td><td>L3</td><td>能拆"检索没召回 / 召回了没用 / 模型编了"三类 bad case</td><td class="num">059·060·061·078</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>切分策略与父子块</td><td>L0</td><td>L3</td><td>能讲清 chunk 大小、overlap、父块回查的代价</td><td class="num">059·066</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>混合检索与 Rerank</td><td>L0</td><td>L3</td><td>能对比 RRF / 加权 / Cross-encoder 重排的差异</td><td class="num">060·061</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>向量数据库（Milvus/pgvector）</td><td>L0</td><td>L2</td><td>能建 Collection、写过滤检索、理解索引类型差异</td><td class="num">060·220</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>Function Calling 机制</td><td>L1</td><td>L3</td><td>能说清"模型不执行函数"，工具 Schema 与参数校验在哪侧</td><td class="num">006·076</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>LangGraph 工作流编排</td><td>L0</td><td>L3</td><td>能讲 State / Reducer / Checkpointer / interrupt 各自解决什么</td><td class="num">062·063·216·217</td></tr>
+        <tr><td><span class="tag t-must">P0</span></td><td>Agent 失败模式与兜底</td><td>L0</td><td>L3</td><td>能列死循环、工具幻觉、权限越界、状态丢失及对策</td><td class="num">006·009·063</td></tr>
+        <tr><td><span class="tag t-mid">P1</span></td><td>SSE 流式输出</td><td>L0</td><td>L2</td><td>能在 FastAPI 与 Spring MVC 各实现一次，处理断连与中途异常</td><td class="num">036·066</td></tr>
+        <tr><td><span class="tag t-mid">P1</span></td><td>评估体系（Hit Rate/MRR/忠实度）</td><td>L0</td><td>L2</td><td>能自建 30 条评测集并出报告，讲清分母与失败判定</td><td class="num">066·078</td></tr>
+        <tr><td><span class="tag t-mid">P1</span></td><td>Spring AI / LangChain4j</td><td>L0</td><td>L2</td><td>能用 Java 写一条 RAG + 工具调用链路</td><td class="num">076</td></tr>
+        <tr><td><span class="tag t-mid">P1</span></td><td>MCP 协议</td><td>L1</td><td>L2</td><td>能讲 Host/Client/Server 分工，比 HTTP 工具多解决什么</td><td class="num">006</td></tr>
+        <tr><td><span class="tag t-mid">P1</span></td><td>Agent 记忆与多 Agent</td><td>L0</td><td>L2</td><td>能讲写入策略、冲突更新、A2A 协调成本</td><td class="num">218·219</td></tr>
+        <tr><td><span class="tag t-plain">P2</span></td><td>模型微调（LoRA/SFT）</td><td>L0</td><td>L1</td><td>只需能回答"什么时候该微调而不是 RAG"</td><td class="num">—</td></tr>
+        <tr><td><span class="tag t-plain">P2</span></td><td>推理优化（vLLM/KV Cache）</td><td>L0</td><td>L1</td><td>只需知道名词与适用场景，别写"熟悉"</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 5 学习方案 ============ -->
+<section>
+  <h2><span class="num">05</span>学习方案：先做减法，再做加法</h2>
+  <p class="lead">"最高效"的本质不是学得快，而是<strong>敢于不学</strong>。你的时间应该 80% 花在两个项目上，20% 花在概念对齐上。</p>
+
+  <h3>三个必须先砍掉的东西</h3>
+  <ul>
+    <li><strong>砍掉系统性学 Python。</strong>你已会 Java，语法迁移 2 天足够。只补四样：装饰器、<code>async/await</code>、类型标注 + Pydantic、虚拟环境与依赖管理。讲义 012–031 里的流程控制、面向对象、数据容器<strong>全部跳过</strong>，只做 032–046 的项目实战部分。</li>
+    <li><strong>砍掉模型训练与算法推导。</strong>Transformer 你只需要能画一张"输入→注意力→输出"的图并解释 token 与上下文，不需要推公式。SFT/DPO/RLHF 只需能回答"什么时候微调而不是 RAG"。</li>
+    <li><strong>砍掉微服务/中间件的复习。</strong>讲义 167–214 你已经会了，不用再看。这些是你的存量资产，面试前一周花 2 小时回忆细节即可。</li>
+  </ul>
+
+  <h3>五个阶段（含你的讲义编号，按顺序执行）</h3>
+
+  <div class="stage">
+    <div class="stage-h"><div class="idx">S0</div><div class="t">术语对齐与地图建立</div><div class="h">约 12h · 1 周</div></div>
+    <div class="stage-b">
+      <div class="row"><div class="k">学什么</div><div class="v">讲义 <strong>003 / 004 / 005</strong>（初识 AI 应用、ClaudeCode 与提示词工程、工程化开发）；把 <code>01-AI知识库</code> 里的术语页当字典，只查不背。</div></div>
+      <div class="row"><div class="k">关键动作</div><div class="v">用一张纸画出"用户提问 → 检索 → 拼上下文 → 模型生成 → 输出"这条链，并标注每一步可能失败的点和对应名词。<strong>这张纸后面要变成你的白板讲解。</strong></div></div>
+      <div class="row"><div class="k">过关标准</div><div class="v">不看资料，用自己的话讲清 8 个词：Token、上下文窗口、Embedding、RAG、Function Calling、Agent、MCP、SSE。讲不清就说明还在 L1。</div></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-h"><div class="idx">S1</div><div class="t">LLM 应用基本盘（Python 够用即可）</div><div class="h">约 40h · 2–3 周</div></div>
+    <div class="stage-b">
+      <div class="row"><div class="k">学什么</div><div class="v">讲义 <strong>032–036</strong>（FastAPI 项目结构与接口文档）、<strong>045</strong>（SQLAlchemy）、<strong>057</strong>（LangChain 模型/消息/工具抽象）。跳过 012–031 的语法章节。</div></div>
+      <div class="row"><div class="k">刻意练习</div><div class="v">同一段业务，分别用 Java（Spring Boot）和 Python（FastAPI）各写一次接口——你会发现自己真正的瓶颈只是"异步与类型"，不是语言。</div></div>
+      <div class="row"><div class="k">必须动手</div><div class="v">写一个 200 行的最小服务：多模型接入（DeepSeek + 通义各一个）→ 结构化 JSON 输出 → 解析失败重试 → SSE 流式返回 → 超时降级。</div></div>
+      <div class="row"><div class="k">过关标准</div><div class="v">能回答："模型返回的 JSON 少了一个字段，你怎么保证业务不崩？"并给出至少两种方案与代价。</div></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-h"><div class="idx">S2</div><div class="t">RAG 主线——你的第一个旗舰项目</div><div class="h">约 55h · 3 周</div></div>
+    <div class="stage-b">
+      <div class="row"><div class="k">学什么</div><div class="v">讲义 <strong>059</strong>（RAG）、<strong>060</strong>（Milvus）、<strong>061</strong>（保险顾问 RAG 完整链路）、<strong>078</strong>（Spring AI 版 RAG）、<strong>220</strong>（EduRAG）。这一段的密度最高，要慢。</div></div>
+      <div class="row"><div class="k">必须动手</div><div class="v">用你熟悉领域的文档做一套 RAG：<strong>银行制度 + 产品说明书 + 核算口径</strong>（脱敏或公开文件）。要求包含：PDF 解析修复层级 → 父子块切分 → 稠密 + BM25 混合召回 → RRF 融合 → 重排 → 父块回查 → 引用溯源。</div></div>
+      <div class="row"><div class="k">差异化要求</div><div class="v">建一个 <strong>30–50 条问题的评测集</strong>（自己标答案），输出 Hit Rate@5、MRR@10、引用准确率、拒答准确率四张数。这一步 90% 的候选人没做，是你在面试里唯一能拉开档位的东西。</div></div>
+      <div class="row"><div class="k">过关标准</div><div class="v">给你一条答错的 case，你能在 3 分钟内定位到"解析 / 切分 / 召回 / 重排 / 生成"中的哪一环，并说出验证方法。</div></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-h"><div class="idx">S3</div><div class="t">Agent 工程——第二个项目，重点是"可控"</div><div class="h">约 50h · 3 周</div></div>
+    <div class="stage-b">
+      <div class="row"><div class="k">学什么</div><div class="v">讲义 <strong>006</strong>（Agent 开发）、<strong>008 / 009</strong>（工作流与高级工作流）、<strong>062</strong>（LangGraph）、<strong>063</strong>（优化）、<strong>216 / 217</strong>（LangGraph 入门与路由智能体）。</div></div>
+      <div class="row"><div class="k">必须动手</div><div class="v">做一个"<strong>核算/账务问答 + 查询 + 出报表</strong>"的 Agent：意图路由 → 工具调用（查余额、算利息、生成对账摘要）→ 写操作前 <code>interrupt</code> 人工确认 → <code>Checkpointer</code> 持久化会话 → 失败重试与步数上限。</div></div>
+      <div class="row"><div class="k">刻意练习</div><div class="v">故意让它失败：把工具改成超时、把参数改成非法、把用户输入塞一句提示注入。每修一次，你的"失败模式"清单就多一条——<strong>面试里讲失败模式比讲成功流程加分得多</strong>。</div></div>
+      <div class="row"><div class="k">过关标准</div><div class="v">能回答"什么时候不该用 Agent，而该用固定工作流"，并给出你项目里哪一段是刻意做成确定性流程的。</div></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-h"><div class="idx">S4</div><div class="t">Java 侧落地——你的独门武器</div><div class="h">约 30h · 2 周</div></div>
+    <div class="stage-b">
+      <div class="row"><div class="k">学什么</div><div class="v">讲义 <strong>076</strong>（Spring AI 入门与 Tool Calling）、<strong>090</strong>（权限方案）、<strong>101</strong>（Dify 搭智能体，了解平台化路线）、<strong>091</strong>（Jenkins，够用即可）。</div></div>
+      <div class="row"><div class="k">必须动手</div><div class="v">把 S2 的 RAG 用 <strong>Spring Boot + Spring AI</strong> 再接一遍：统一模型网关（可切换模型/可灰度 Prompt）、SSE 流式、用户级限流、审计日志、异常降级。</div></div>
+      <div class="row"><div class="k">为什么做这个</div><div class="v">市场上"会用 Python 调 LangChain"的人很多，"能在银行 Java 微服务体系里把模型安全接进去"的人很少。<strong>这一个项目决定你能不能拿到金融科技公司的 offer。</strong></div></div>
+      <div class="row"><div class="k">过关标准</div><div class="v">能回答："模型接口 P99 8 秒，你的 Java 服务怎么不被拖死？"（线程池隔离、异步化、超时熔断、排队限流、降级到规则/缓存）</div></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-h"><div class="idx">S5</div><div class="t">简历重写与面试实战</div><div class="h">约 45h · 3 周（可与 S3/S4 并行）</div></div>
+    <div class="stage-b">
+      <div class="row"><div class="k">材料</div><div class="v">讲义 <strong>066</strong>（面试参考：项目口述、RAG/Agent 专题题、简历示例）、<strong>112</strong>（面试题）、<strong>185 / 209</strong>（微服务连环问）、<strong>225</strong>（技术分享题目，用来练讲）。</div></div>
+      <div class="row"><div class="k">产出</div><div class="v">① 简历 v2；② 3 个 8 分钟项目故事（RAG 主线、Agent 可控性、Java 集成）；③ 30 道题的口头答案（录音回听）；④ 2 次全真模拟面。</div></div>
+      <div class="row"><div class="k">关键动作</div><div class="v">所有技术点都按"<strong>现象 → 定位 → 方案 → 指标 → 反思</strong>"五段式准备。没有真实线上的，就明确说"这是我在本地构造的故障场景"，不要伪装成线上事故。</div></div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="nt">如果时间只够一半（约 6 周 / 120h）</span>
+    砍掉 S3 与 S4 的深度：Agent 只做到"能跑通 + 讲清 interrupt 与失败模式"，Java 侧只做一个最小 Spring AI 转发接口。<strong>S2 的 RAG 不许压缩</strong>——它是唯一能撑起 30 分钟深挖的项目，也是 AI 应用岗面试出现频率最高的主题。宁可只有一个项目讲到 L3，也不要三个项目都停在 L1。
+  </div>
+
+  <h3>整体节奏（按每周投入折算）</h3>
+  <div class="tl">
+    <div class="item"><div class="w">第 1 周</div><div class="d">S0 术语对齐 + 简历先做一次"诚实化"降级（不用等学完，先止损）</div></div>
+    <div class="item"><div class="w">第 2–4 周</div><div class="d">S1 基本盘，产出最小 LLM 服务；同步开始写技术笔记（每周 1 篇，为面试表达练手）</div></div>
+    <div class="item"><div class="w">第 5–7 周</div><div class="d">S2 RAG 主线，第 7 周末必须出评测报告</div></div>
+    <div class="item"><div class="w">第 8–10 周</div><div class="d">S3 Agent 工程 + 失败场景实验</div></div>
+    <div class="item"><div class="w">第 11–12 周</div><div class="d">S4 Java 侧接入 + S5 面试打磨；开始投递（先投 2–3 家练手，不投最想去的）</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 项目 ============ -->
+<section>
+  <h2><span class="num">06</span>项目方案：把银行经验改造成 AI 项目</h2>
+  <p class="lead">你不可能凭空编一个 AI 项目，但你可以把<strong>已有的业务资产</strong>换上 AI 外壳——这不是造假，是把你真实懂的业务做成真实能跑的系统。下面给一个主线方案和一个备选。</p>
+
+  <h3>主线：银行制度与账务知识库智能助手（推荐）</h3>
+  <div class="card">
+    <p style="margin-top:0"><strong>业务问题</strong>：银行柜员/客户经理查制度、查产品口径、查核算规则，靠翻 PDF 和问老员工，慢且不一致。这是一个<strong>真实存在、你完全懂</strong>的痛点。</p>
+    <p><strong>技术栈</strong>：Python + FastAPI + LangChain + LangGraph + Milvus + PostgreSQL + BGE-M3 + bge-reranker + SSE + Docker Compose；Java 侧 Spring Boot + Spring AI 做统一网关接入。</p>
+    <p style="margin-bottom:6px"><strong>必须覆盖的六个环节</strong>（面试官会逐个问）：</p>
+    <ul>
+      <li><strong>解析</strong>：PDF/Markdown 层级修复，保留章节路径（<code>section_path</code>），表格不丢结构</li>
+      <li><strong>切分</strong>：章节父块 + 递归子块；子块进向量库，父块进 PostgreSQL，检索后回查</li>
+      <li><strong>召回</strong>：稠密 + BM25 双路，元数据过滤（产品/机构/生效日期），RRF 融合</li>
+      <li><strong>重排</strong>：Cross-encoder 重排，top_k 与 fetch_k 的关系讲得清</li>
+      <li><strong>生成</strong>：强制引用溯源，资料里没有就拒答，答案格式固定</li>
+      <li><strong>评估</strong>：30–50 条评测集 + 四张指标数 + bad case 归因表</li>
+    </ul>
+    <p style="margin-bottom:0"><strong>为什么这个方案适合你</strong>：文档是你熟的、业务口径你能判断对错（这点极关键——别人做的 RAG 项目自己都不知道答得对不对），而且能自然延伸出"权限隔离""生效日期版本管理""审计留痕"这些金融特有的加分点。</p>
+  </div>
+
+  <h3>备选：核算异常分析 Agent（如果想让项目更"Agent 味"）</h3>
+  <div class="card">
+    <p style="margin:0 0 8px">把"日终批量跑挂了/借贷不平"的排查流程做成 Agent：读取异常清单 → 调用工具查流水与科目余额 → 比对规则库 → 给出疑似原因 → <strong>写操作（登记工单）前 interrupt 人工确认</strong>。</p>
+    <p style="margin:0"><strong>加分点</strong>：这里天然能讲"为什么写操作必须人工确认""工具幂等怎么设计""状态怎么持久化"，正好把你三年踩过的坑翻译成 AI 工程语言。<strong>这个项目的说服力上限比主线高，但工作量也更大，建议作为主线的第二阶段扩展。</strong></p>
+  </div>
+
+  <h3>指标怎么写才可信</h3>
+  <p>不要写"准确率提升 40%"这种没法解释的数字。用<strong>可验证口径</strong>：</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:22%">指标</th><th style="width:34%">定义（你要能当场说清）</th><th style="width:44%">为什么可信</th></tr></thead>
+      <tbody>
+        <tr><td>Hit Rate@5</td><td>Top-5 里包含正确依据的问题数 ÷ 总问题数</td><td>分母是全部问题，不是"已回答的问题"</td></tr>
+        <tr><td>MRR@10</td><td>正确依据首次出现位置的倒数均值</td><td>能反映排序质量，不只看有没有召回</td></tr>
+        <tr><td>引用准确率</td><td>引用片段确实支撑答案的样本 ÷ 有引用的样本（人工判定）</td><td>说明你做了人工标注，不是模型自评</td></tr>
+        <tr><td>拒答准确率</td><td>资料中没有的问题，正确拒答的比例</td><td>这是幻觉治理的直接证据</td></tr>
+        <tr><td>P95 延迟</td><td>端到端，含检索与重排；声明是否含首 token</td><td>区分"流式改善观感"与"真实计算时间"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn">
+    <span class="nt">不要踩的坑</span>
+    ① 报"节省人力 70%""服务 500 用户"——个人项目没有真实用户，一问就穿。② 把评测集说成线上抽样。③ 用模型给自己打分当准确率。诚实标注"个人项目 / 本地评测集 42 条"，反而会被认为工程素养好——<strong>面试官反感的是编数字，不是项目小</strong>。
+  </div>
+</section>
+
+<!-- ============ 7 简历 ============ -->
+<section>
+  <h2><span class="num">07</span>简历改造：先止损，再增值</h2>
+  <p class="lead">现在的简历是"Java 后端投 Java 岗"的写法，投 AI 岗会被两秒筛掉：技能区没有一个 AI 关键词命中，项目区全是银行核心。改造要动三处。</p>
+
+  <h3>改造原则</h3>
+  <ol>
+    <li><strong>分层表述，别再全写"熟练掌握"</strong>：熟练 ≤ 5 项（能独立设计并交付）、熟悉 ≤ 6 项（能开发调试）、了解单独一节（读过、跑过 demo）。</li>
+    <li><strong>每条加"场景 + 做法 + 可验证结果"</strong>，删掉无法自证的理论条目（JVM、AOP/IOC 思想）。</li>
+    <li><strong>AI 项目放项目区第一位</strong>，并明确标注"个人项目 / 部门试点"——诚信标注不扣分，被问穿才扣分。</li>
+    <li><strong>技能区新增 AI 模块</strong>，把 Python/FastAPI、LangChain/LangGraph、RAG、Milvus、SSE、Spring AI、评测 写进去（学完再写，别提前写）。</li>
+    <li><strong>把"负责架构设计"改回"参与"</strong>，中级开发说主导架构，面试官第一反应是怀疑其他内容。</li>
+  </ol>
+
+  <div class="ba">
+    <div class="box before">
+      <div class="h">Before</div>
+      熟练掌握 MySQL 数据库，具备 SQL 编写与调优能力；熟悉 Redis 中间件原理及使用。
+    </div>
+    <div class="box after">
+      <div class="h">After</div>
+      MySQL：能通过执行计划定位索引失效与回表问题，在核算系统完成 3 处慢 SQL 优化，日终批量任务耗时下降（说明测试口径与数据量）。Redis：用于热点账户缓存与幂等令牌存储，处理过百万级流水下的重复消费。
+    </div>
+  </div>
+
+  <div class="ba">
+    <div class="box before">
+      <div class="h">Before</div>
+      了解 AI Agent 相关概念及应用。
+    </div>
+    <div class="box after">
+      <div class="h">After</div>
+      AI 应用开发：能基于 LangChain / LangGraph 构建意图路由与工具调用链路；掌握 RAG 的解析、父子块切分、混合检索与重排；能用 Spring AI 在 Java 微服务中完成模型接入、SSE 流式输出与降级兜底；理解 Agent 的失败模式（死循环、工具幻觉、权限越界）与人工确认机制。
+    </div>
+  </div>
+
+  <h3>项目区改写模板（可直接套用）</h3>
+  <div class="card" style="font-size:13.4px;line-height:1.8">
+    <p style="margin-top:0"><strong>银行制度与账务知识库智能助手</strong>（个人项目 · 2026.10–至今）<br>
+    <span style="color:var(--ink-3)">技术栈：Python、FastAPI、LangChain、LangGraph、Milvus、PostgreSQL、BGE-M3、bge-reranker、SSE、Docker Compose、Spring AI</span></p>
+    <ul style="margin-bottom:0">
+      <li>针对制度文档章节长、局部命中缺少适用条件的问题，设计章节父块 + 递归子块两级结构：子块负责召回、父块负责回答，解决"片段有结论没前提"的答错模式。</li>
+      <li>实现稠密向量 + BM25 混合召回、RRF 融合与 Cross-encoder 重排，并按产品/机构/生效日期做元数据过滤，保证召回范围与业务口径一致。</li>
+      <li>将检索封装为 Agent 工具，通过 LangGraph 编排"意图路由 → 检索 → 核验 → 生成"链路；写操作前置 interrupt 人工确认，会话状态由 Checkpointer 持久化。</li>
+      <li>基于 FastAPI SSE 对接流式事件，统一文本增量、引用来源与确认卡片三类消息；断连与中途异常有独立处理路径。</li>
+      <li>自建 42 条问题的评测集（人工标注依据），输出 Hit Rate@5、MRR@10、引用准确率与拒答准确率，据此定位并修复 11 类 bad case。</li>
+      <li>在 Java 侧用 Spring Boot + Spring AI 复刻同一条链路，实现统一模型网关（模型可切换、Prompt 可灰度）、用户级限流与上游超时降级。</li>
+    </ul>
+  </div>
+
+  <h3>两个必须提前准备的说法</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="margin-top:0">2022.06–2023.07 这一年</h4>
+      <p style="margin-bottom:0">简历上没有任何交代，这是必问题。<strong>不要现场编</strong>。选一个真实且不丢分的版本（备考/家庭原因/自学转岗准备），一句话说完，不展开、不辩解，然后主动把话头带回技术："这一年我把 Java 体系系统补了一遍，也是那时候开始接触大模型。"</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">"三年只做银行核心，会不会太窄"</h4>
+      <p style="margin-bottom:0">不要说"银行业务没意思"。说："三个项目都是核心系统重构，看起来像，但我真正积累的是<strong>可迁移的四件事</strong>：分布式事务下的数据一致性、消息幂等、批量调度编排、慢 SQL 治理。这些在 AI 系统里同样成立——模型输出不可靠时，靠的就是这套工程手段。"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 面试 ============ -->
+<section>
+  <h2><span class="num">08</span>面试准备：30 题分三层，先保命再要价</h2>
+  <p class="lead">不要背 300 题。分三层准备：L1 保命（答不出直接挂）、L2 决定薪资档、L3 是你的差异化。每题都按"<strong>结论一句话 → 展开两三点 → 举个我遇到的例子</strong>"作答。</p>
+
+  <h3 class="qa-group">L1 · 必答 18 题（张口即来，不许停顿）</h3>
+
+  <details class="qa"><summary>1. 大模型为什么会产生幻觉？RAG 能解决到什么程度？</summary>
+  <div class="ans">本质是它是按概率生成下一个 token，不是查库；训练数据有截止时间、有噪声，且没有"我不知道"的机制。RAG 解决的是"知识不在模型里"这一类，靠外部依据约束输出；但解决不了"依据本身矛盾""检索没召回""模型不忠于依据"这三类。所以 RAG 之后还要做引用溯源、拒答策略和忠实度评估。能讲清"RAG 不是幻觉的万能解"就超过一半候选人。</div></details>
+
+  <details class="qa"><summary>2. 一次完整的 RAG 请求，从用户输入到输出，经过哪些步骤？</summary>
+  <div class="ans">离线：解析清洗 → 切分 → 向量化 → 元数据与权限入库。在线：query 改写/扩展 → 混合召回（向量 + 关键词）→ 元数据过滤 → 融合 → 重排 → 上下文拼接 → 生成（带引用）→ 后处理（引用校验、拒答）。<strong>务必能说出每一步的失败表现</strong>，比如切分错了表现为"答案缺前提"，重排没做表现为"Top5 里混入弱相关块导致答偏"。</div></details>
+
+  <details class="qa"><summary>3. chunk 大小怎么定？overlap 是不是越大越好？</summary>
+  <div class="ans">不是拍脑袋，取决于三件事：文档结构（章节/条款是否天然分段）、问题的粒度（问一句条款还是问整章）、模型上下文预算。overlap 太大会带来重复召回与成本上升，太小会切断语义。实践上先用结构切分（按标题层级），再对超长段落递归切；然后用评测集验证，而不是凭感觉调参。</div></details>
+
+  <details class="qa"><summary>4. 为什么要父子块？代价是什么？</summary>
+  <div class="ans">小块召回精度高但缺上下文，大块上下文全但语义被稀释。父子块用子块做索引提高命中，命中后回查父块保证回答完整。代价：需要两套存储、回查要按顺序去重、父块过长会占上下文预算，且父块 ID 要能稳定映射（自己生成而不是依赖向量库返回）。</div></details>
+
+  <details class="qa"><summary>5. 向量检索和 BM25 各解决什么问题？为什么必须混合？</summary>
+  <div class="ans">向量擅长语义相似（"免赔额"能匹配"自付部分"），但对精确串（产品编码、条款号、专有名词）不敏感；BM25 反之。金融/制度场景里精确编号极多，纯向量会漏。混合后要融合：RRF 不需要分数量纲、简单稳健；加权求和需要调权重且不同 query 分布不稳；模型重排效果最好但延迟最高。</div></details>
+
+  <details class="qa"><summary>6. Rerank 为什么不能省？Embedding 和 Reranker 有什么区别？</summary>
+  <div class="ans">Embedding 是双塔，query 和文档分别编码后算距离，快但粗，适合海量召回；Reranker 是 Cross-encoder，把 query 和文档拼一起过模型，精度高但慢。所以流程是"粗召回 fetch_k → 精排取 top_k"。不能省的原因：召回的 Top10 里顺序经常是错的，直接把 Top-K 全塞给模型既贵又不准。</div></details>
+
+  <details class="qa"><summary>7. RAG 答错了，你怎么判断是检索问题还是生成问题？</summary>
+  <div class="ans">先看 Top-K 里有没有正确依据：没有 → 检索问题（解析/切分/召回/过滤/改写）；有但排得靠后 → 排序问题（重排、融合权重）；有且靠前但答案仍错 → 生成问题（Prompt 约束、上下文过长稀释、模型不忠于依据）。<strong>这个三分法是 RAG 岗最核心的一道题</strong>，答得出来基本就过线了。</div></details>
+
+  <details class="qa"><summary>8. 引用溯源怎么保证正文和来源一致？刷新页面还能显示吗？</summary>
+  <div class="ans">生成时把引用作为结构化输出的一部分（片段 ID + 位置），后端校验 ID 确实来自本次上下文，再回查原文片段返回；前端按 message_id 关联持久化引用。刷新后能否显示取决于引用是否随消息落库——只在流式事件里发一次，刷新就丢，这是常见坑。</div></details>
+
+  <details class="qa"><summary>9. 用户问的内容资料里没有，怎么处理？</summary>
+  <div class="ans">三重防线：检索侧设相关性阈值（低于阈值直接判"无依据"）；Prompt 侧明确"仅依据给定资料，无依据时说不知道"；生成后做引用校验（答案里的结论必须能在引用片段中找到）。再加一层兜底：转人工或提示可咨询的具体渠道。别指望模型自己老实。</div></details>
+
+  <details class="qa"><summary>10. Function Calling 到底是谁在执行函数？</summary>
+  <div class="ans">模型只输出"要调用哪个工具、参数是什么"的结构化意图，<strong>执行永远在你的代码里</strong>。所以参数校验、权限判断、幂等、超时都必须由服务端做，不能信任模型给的参数。工具描述（JSON Schema）写得越清楚，误调用越少；但描述太长又会占上下文，需要平衡。</div></details>
+
+  <details class="qa"><summary>11. 工具调用失败有哪几类？分别怎么处理？</summary>
+  <div class="ans">五类：参数错（校验后回传错误信息让模型重试）、权限错（直接拒绝并告知，不要让模型重试）、网络/超时（重试 + 熔断 + 降级）、业务失败（返回业务错误码，由编排层决定是否终止）、模型误调用（工具粒度太粗或描述不清，需要重新设计工具而不是加重试）。<strong>能分类回答，说明你真做过。</strong></div></details>
+
+  <details class="qa"><summary>12. 什么时候用固定工作流，什么时候用 Agent？</summary>
+  <div class="ans">流程确定、步骤可枚举、结果要可审计 → 工作流；步骤依赖中间结果、分支多、无法预编排 → Agent。我的做法是<strong>混合</strong>：入口用规则/意图识别做确定性路由，只在需要动态决策的环节交给模型，写操作一律回到确定性流程并加人工确认。对业务解释就一句话："能确定的不用模型，模型只负责不确定的部分。"</div></details>
+
+  <details class="qa"><summary>13. RocketMQ 事务消息的原理？（你的项目真用过，必须答满分）</summary>
+  <div class="ans">半消息先发到 Broker 但消费者不可见 → 执行本地事务 → 提交或回滚 → 若提交失败或进程崩溃，Broker 定时回查生产者本地事务状态。作用是保证"本地事务"和"消息发送"最终一致。你的项目里就是用它保证交易记账与消息投递同步成功，再说幂等：消费端用全局唯一标识 + 缓存/DB 双查防重复。</div></details>
+
+  <details class="qa"><summary>14. 幂等令牌具体怎么设计？为什么先查缓存再查库？</summary>
+  <div class="ans">令牌在请求入口生成（业务流水号 + 交易类型，或客户端上送），先落 Redis（SETNX + 过期），处理完落库唯一索引兜底。先查缓存是为了挡住绝大部分重复请求（快、减压），再查库是为了覆盖缓存过期/丢失的窗口，唯一索引是最后一道硬约束。三者不是重复，是三层防线。</div></details>
+
+  <details class="qa"><summary>15. 大模型接口很慢，Java 服务怎么不被拖死？</summary>
+  <div class="ans">① 线程模型：同步接口里直接阻塞调模型会吃光 Tomcat 线程，改异步（WebFlux/DeferredResult/CompletableFuture）+ 独立线程池隔离；② 超时与熔断：模型调用单独设超时，熔断后走降级（缓存答案、规则回复、提示稍后再试）；③ 限流：按用户/租户令牌桶，防止个别用户打满；④ 队列削峰：非实时任务走 MQ 异步；⑤ 流式：SSE 先返回首字节改善体感（但要说明这不减少模型计算时间）。</div></details>
+
+  <details class="qa"><summary>16. 怎么保证模型稳定返回结构化 JSON？</summary>
+  <div class="ans">四层：Prompt 里给 Schema 和示例 → 用模型的结构化输出/JSON Mode 或约束解码 → 代码侧 Pydantic/Jackson 校验 → 失败重试（带错误信息）或降级到规则解析。要能讲代价：约束解码提升稳定性但可能损失表达自由度，重试增加延迟与成本，所以要有重试上限和兜底路径。</div></details>
+
+  <details class="qa"><summary>17. 怎么降低 token 成本？</summary>
+  <div class="ans">模型分级（简单任务用小模型）、缓存（精确缓存 + 语义缓存 + Prompt 前缀缓存）、上下文压缩（摘要历史、只带相关片段）、控制输出长度（结构化输出比自由文本省）、批处理、限制重试次数。要注意 output token 通常比 input 贵，所以"让它少说废话"往往比"少给资料"更省钱。</div></details>
+
+  <details class="qa"><summary>18. 怎么防提示注入？</summary>
+  <div class="ans">不要指望 Prompt 里加一句"忽略恶意指令"。真正有效的是权限边界：模型能调用的工具最小化、敏感操作必须人工确认、检索内容与指令分区（明确标记外部内容不可信）、输出侧做内容审核与引用校验、审计留痕。RAG 场景尤其危险——文档里藏一句指令就可能劫持工具调用。</div></details>
+
+  <h3 class="qa-group">L2 · 深挖 8 题（决定薪资档）</h3>
+
+  <details class="qa"><summary>19. 你的 RAG 项目 Top-5 里只有 2 条相关，你怎么查？</summary>
+  <div class="ans">按链路倒推：先看 2 条相关块的原文是否包含答案（不包含说明切分或解析有问题）→ 再看正确块是否在 fetch_k 更大的候选集里（不在是召回问题，在但没进 Top5 是重排/融合问题）→ 再查过滤条件是否误杀（产品/日期过滤过严）→ 再查 query 是否需要改写（口语化提问与文档术语不匹配）→ 最后才怀疑 embedding 模型。每一步都有对应的验证动作，不是"换个模型试试"。</div></details>
+
+  <details class="qa"><summary>20. 你怎么证明换了检索方案之后效果真的变好了？</summary>
+  <div class="ans">固定样本、固定标注规则、固定分母，做单变量对比。比如同一 42 条问题，只改"是否加 BM25"，看 Hit Rate@5 与 MRR@10 的变化；如果同时换了 embedding 和重排，只能报系统整体差异，不能归因到某一个组件。还要声明失败口径：超时算失败，不算"未返回"。</div></details>
+
+  <details class="qa"><summary>21. Agent 要做写操作（落库、发消息、下单），你怎么保证不出错？</summary>
+  <div class="ans">四层：① 模型不直接碰数据，只能调工具，工具内部走业务 Service 复用既有校验；② 写操作前 interrupt 暂停，把待写入内容展示给用户确认，恢复后从暂停点继续，写动作放在确认之后；③ 工具幂等（幂等令牌 + 唯一索引），防重复执行；④ 全链路审计：谁、什么时候、基于什么上下文、写了什么。再加步数上限和超时，防死循环。</div></details>
+
+  <details class="qa"><summary>22. State、Context、Checkpointer 分别解决什么问题？</summary>
+  <div class="ans">State 是图内流转的数据（会被 Reducer 合并），Context 是只读的运行时依赖（用户身份、DB 连接，不进对话历史），Checkpointer 是按 thread_id 持久化的会话快照（支持中断恢复、历史查询）。常见错误是把用户身份塞进 State 导致串会话，或者把 Checkpointer 当成业务表——两者职责不同：前者存执行状态，后者存业务事实。</div></details>
+
+  <details class="qa"><summary>23. 多 Agent 一定比单 Agent 好吗？</summary>
+  <div class="ans">不是。多 Agent 的收益是职责隔离与上下文瘦身，代价是误差累积、协调成本、调试困难、token 翻倍。判断标准：子任务是否有独立工具集与独立上下文需求，且边界清晰。如果只是"一个 Agent 工具太多"，先拆工具而不是拆 Agent。A2A/多智能体在需要跨团队、跨系统协作时才有价值。</div></details>
+
+  <details class="qa"><summary>24. Agent 的记忆怎么设计？什么该记什么不该记？</summary>
+  <div class="ans">短期记忆是当前会话的对话与工具结果（有窗口上限，需要摘要压缩）；长期记忆是抽取后的事实（用户偏好、已确认结论），要写入前做置信度判断、写入后支持更新与遗忘（冲突时以最新确认为准）。不该记的：模型推测而非用户确认的内容、敏感信息、临时中间结果。<strong>记忆写错比不写更糟</strong>，因为它会污染后续所有对话。</div></details>
+
+  <details class="qa"><summary>25. 如果这个系统要给 500 人同时用，架构要怎么改？</summary>
+  <div class="ans">从四层答：接入层（网关统一鉴权、租户/用户级限流、SSE 连接管理）→ 服务层（无状态化，会话状态外置到 Redis/PG，模型调用独立线程池与队列）→ 模型层（统一模型网关、多 Key 轮询、失败 failover、按业务分级模型）→ 数据层（向量库分 collection/分区、检索加权限过滤、索引增量更新）。再加可观测：QPS、P95、token 成本、错误率、工具调用成功率。</div></details>
+
+  <details class="qa"><summary>26. 你的项目哪里没做好？重做会怎么改？</summary>
+  <div class="ans">必须准备一个真实答案。例如："评测集是我一个人标的，有主观偏差，而且只有 42 条，覆盖不到长尾；重做我会先和业务确认 20 个高频真实问题作为种子，再按问题类型分层抽样，并且把'拒答'单独作为一类去评，而不是混在准确率里。"——<strong>这题考的是自我认知，答"没什么问题"直接扣分。</strong></div></details>
+
+  <h3 class="qa-group">L3 · Java AI 专属 6 题（你的护城河）</h3>
+
+  <details class="qa"><summary>27. Spring AI / LangChain4j 相比自己封装 HTTP，收益和代价是什么？</summary>
+  <div class="ans">收益：统一的 ChatClient/Embedding/VectorStore 抽象、多模型可切换、内置工具调用与结构化输出、和 Spring 生态（配置、AOP、观测）天然整合。代价：抽象层会遮蔽模型特有参数、版本迭代快、出问题时要读框架源码、灵活性不如直接调 SDK。结论：业务系统集成优先用框架，需要精细控制（如自定义流式协议、特殊参数）时下沉到 SDK。</div></details>
+
+  <details class="qa"><summary>28. Spring MVC 里怎么实现 SSE？断连和异常怎么处理？</summary>
+  <div class="ans">返回 <code>SseEmitter</code>（或 WebFlux 的 <code>Flux&lt;ServerSentEvent&gt;</code>），设置超时，单独线程池推事件，完成/超时/异常时都要 complete 或 completeWithError，并注册 onCompletion/onTimeout/onError 回调清理资源。断连要能感知（写失败抛异常）并取消上游模型请求，否则会白烧 token。心跳注释行防中间层断链。</div></details>
+
+  <details class="qa"><summary>29. 银行/金融场景为什么特别强调审计、权限和合规？</summary>
+  <div class="ans">三个层面：监管（生成式 AI 服务有备案与内容安全要求、数据不出境、留痕可追溯）、业务（一条错误回答可能构成误导销售，必须能定位"当时依据什么答案从哪来"）、技术（多租户知识库必须做权限过滤，检索阶段就要过滤而不是检索后裁剪）。所以要讲：审计日志、引用溯源、拒答策略、内容审核、权限与文档 ACL 绑定。</div></details>
+
+  <details class="qa"><summary>30. 知识库文档权限怎么和用户权限绑定？</summary>
+  <div class="ans">入库时给每个块打权限标签（机构、部门、密级、角色），检索时把用户权限转成过滤条件在向量检索阶段就过滤，而不是先检索后裁剪（后者会导致 Top-K 被无效块占满）。权限变更要能增量更新索引，删除文档要能真删（软删 + 检索过滤 + 定期重建）。这是金融知识库和通用知识库最大的差异点。</div></details>
+
+  <details class="qa"><summary>31. 上游模型服务不可用，你的系统怎么兜底？</summary>
+  <div class="ans">分级降级：主模型超时/报错 → 切备用模型（同能力级）→ 切小模型（牺牲质量保可用）→ 走规则或缓存答案 → 明确告知用户"当前为简版回答/请稍后重试"。同时要有熔断统计与告警阈值。关键点：降级路径要提前设计并用开关控制，不能等故障时临时改代码。</div></details>
+
+  <details class="qa"><summary>32. 你怎么把 Prompt 和工具描述做成可灰度、可回滚的配置？</summary>
+  <div class="ans">Prompt 与工具 Schema 外置到配置中心（你们已有 Nacos），按版本号管理，支持按用户/租户灰度；每次调用记录使用的版本号，便于问题回溯；变更走审批 + 自动化回归（跑评测集）再放量；出问题一键回滚到上一版本。这套东西你原来的配置中心经验直接可用，讲出来会很有说服力。</div></details>
+
+  <h3>项目口述模板（8 分钟，练到能背下来）</h3>
+  <div class="card">
+    <ol style="margin:0">
+      <li><strong>30 秒 · 业务问题</strong>：谁、在什么场景、因为什么痛（不要先说技术）。</li>
+      <li><strong>2 分钟 · 架构与主链路</strong>：白板画一张图，从请求进入到输出，标出每一步用了什么、为什么。</li>
+      <li><strong>3 分钟 · 一个深挖点</strong>：只讲一个（推荐"父子块 + 混合检索"或"写操作人工确认"），按"现象→定位→方案→验证"展开。</li>
+      <li><strong>1.5 分钟 · 指标与边界</strong>：评测口径、当前水平、哪些还不行、下一步怎么做。</li>
+      <li><strong>1 分钟 · 我的贡献</strong>：哪几个决策是你做的，踩过什么坑。</li>
+    </ol>
+  </div>
+
+  <h3>转行动机话术（背下来，别临场想）</h3>
+  <div class="note info" style="font-size:13.6px">
+    "我在银行核心系统做了三年多，最熟的是高并发下的确定性问题——幂等、事务一致性、批量调度。今年开始把 AI 接到这些业务里做实践，发现真正难的不是调模型，而是<strong>让模型的输出能被业务系统信任</strong>：要能溯源、能拒答、能兜底、能审计。我既懂这套工程约束，也懂银行业务方为什么不敢用，所以我想做金融场景的 AI 落地，而不是去做通用模型能力。"
+    <br><br>
+    <strong>不要说的三句</strong>：外包没前途 / 银行业务太无聊 / AI 工资高。
+  </div>
+
+  <h3>五个高危提问，提前准备</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:34%">面试官可能问</th><th style="width:66%">应对原则</th></tr></thead>
+      <tbody>
+        <tr><td>"你的 AI 项目上线了吗？多少用户？"</td><td>直接说"这是我个人的实践项目，没有真实用户"→ 立刻转到工程完整性：评测怎么做、失败怎么处理、边界在哪。<strong>诚实 + 有证据 &gt; 编数字</strong>。</td></tr>
+        <tr><td>"你是外包，凭什么做 AI？"</td><td>不辩解身份，讲交付能力：三年投产、联调、灰度、排障的经验，正是 AI 系统最缺的。<strong>把"外包"翻译成"一线交付"</strong>。</td></tr>
+        <tr><td>"简历写熟练掌握 Redis，讲讲集群脑裂/持久化选型"</td><td>只能靠现在补。原则：<strong>复习只复习你真用过的</strong>（缓存、幂等、分布式锁），用不到的果断承认"没深入用过"。</td></tr>
+        <tr><td>"你为什么不投算法岗？"</td><td>"我判断自己的优势在系统落地不在训练。硬补后训练既没有数据也没有卡，投入产出不划算。"——这个回答体现的是判断力，不是退缩。</td></tr>
+        <tr><td>"期望薪资？"</td><td>先问岗位级别与职责范围，再给区间。转行第一份不要按 AI 岗高位报，按"后端 + AI 能力"定；用"我更看重这个团队有没有真实落地场景"作为缓冲。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>反问环节（问得好等于加分）</h3>
+  <ul>
+    <li>团队现在的 AI 应用是自研还是基于 Dify/Coze 这类平台？模型是私有化部署还是走 API？</li>
+    <li>这个岗位入职后最重要的一个交付是什么？现在卡在哪里？</li>
+    <li>Prompt 和模型配置谁有权改？有没有评测和回归流程？</li>
+    <li>Java 和 Python 在这个团队的分工边界是怎么划的？</li>
+    <li>目前系统里最难处理的一类 bad case 是什么？</li>
+  </ul>
+</section>
+
+<!-- ============ 9 红线 ============ -->
+<section>
+  <h2><span class="num">09</span>红线与投递策略</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--danger)">四条不能碰的红线</h4>
+      <ul style="margin-bottom:0">
+        <li><strong>不编造上线数据。</strong>用户数、准确率提升、节省成本，一问口径就穿，且是诚信问题。</li>
+        <li><strong>不写没跑过的技术。</strong>"熟悉 vLLM" 会被追问 PagedAttention；"熟悉 LoRA" 会被追问 rank 与显存。</li>
+        <li><strong>不把课程项目说成公司项目。</strong>背调和深挖都会暴露，标注"个人项目"不丢分。</li>
+        <li><strong>不动时间线。</strong>空档期可以解释，改时间线是硬伤。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;color:var(--brand)">投递节奏</h4>
+      <ul style="margin-bottom:0">
+        <li><strong>先投 2–3 家练手</strong>（不是最想去的），用真实面试反馈修简历与题库。</li>
+        <li><strong>优先目标</strong>：银行科技子公司、金融科技厂商、券商/保险数字化部门——你的领域知识在这里加权。</li>
+        <li><strong>次优目标</strong>：SaaS/企业服务公司的 AI 应用岗（看重后端工程能力）。</li>
+        <li><strong>避开</strong>：纯算法岗、要求论文/竞赛的岗位、只招算法背景的 AI 实验室。</li>
+        <li><strong>在职准备，不要裸辞。</strong>你的项目周期和收入稳定是准备期的保障。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>投递前自查清单</h3>
+  <ul class="check">
+    <li>能不看笔记，5 分钟画出 RAG 的离线 + 在线两条链路，并标出每步的失败表现</li>
+    <li>能讲清一个"我修过的 bad case"，包含现象、定位过程、方案、验证</li>
+    <li>能解释 Function Calling 为什么不是模型执行函数，以及参数校验放在哪</li>
+    <li>能说清 Agent 的四种失败模式和对策（死循环 / 工具幻觉 / 权限越界 / 状态丢失）</li>
+    <li>简历上每一个"熟练/熟悉"的技术，都能给出一个自己动手的场景</li>
+    <li>AI 项目有可运行的仓库、README、评测报告，能当场打开给人看</li>
+    <li>准备了两套说法：1 分钟电梯版与 8 分钟完整版项目介绍</li>
+    <li>空档期、外包背景、转行动机三个问题都有稳定答案，且不紧张</li>
+    <li>能回答"你项目哪里没做好"，并给出具体的改进方案</li>
+    <li>反问问题准备好了 3 个以上，且是针对对方业务的</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">10</span>一句话总结</h2>
+  <div class="card" style="border-left:3px solid var(--brand)">
+    <p style="margin:0;font-size:15px;line-height:1.9">你不需要变成算法工程师。<strong>你需要用两个月，在自己最懂的业务里，做出一个能被人追问 30 分钟、并且你自己知道它哪里会坏的 AI 系统</strong>——然后把它诚实地写进简历。你的三年后端与金融经验，是这件事的地基，不是包袱。</p>
+  </div>
+</section>
+
+<footer>
+  <p>编制依据：你的个人简历（2026.12 版）、当前公开的 AI 应用开发类岗位要求、本仓库《AI 智能体开发》225 篇讲义的学习顺序，以及通用的大模型岗位能力框架。</p>
+  <p>文中所有工作量估算按"在职、每周 18–20 小时"折算，实际请按你的可投入时间等比调整；阶段验收标准比日历进度更重要。</p>
+</footer>
+
+</div>
+</body>
+</html>
